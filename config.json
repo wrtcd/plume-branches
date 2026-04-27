@@ -1,0 +1,16 @@
+{
+  "eaton_root": "C:/Users/aeaturu/Desktop/WORK April 2026/eaton",
+  "eaton_vcd_adj_root": "C:/Users/aeaturu/Desktop/WORK April 2026/eaton-vcd-adj",
+  "tempo_nc": "C:/Users/aeaturu/Desktop/WORK April 2026/no2-plume-vcd-branches/TEMPO_NO2_L2_V03_20250109T184504Z_S008G09.nc",
+  "use_eaton_default_reference": false,
+  "reference_raster": "C:/Users/aeaturu/Desktop/WORK April 2026/eaton/step-by-step/04 plume fraction/tempo_fp_plume_utm11_clipped.tif",
+  "fp_raster": "C:/Users/aeaturu/Desktop/WORK April 2026/eaton/step-by-step/04 plume fraction/tempo_fp_plume_utm11_clipped.tif",
+  "synthetic_f_p_value": null,
+  "amf_adj_profile": "gaussian-pressure",
+  "amf_adj_p_center_hpa": 800.0,
+  "amf_adj_p_sigma_hpa": 50.0,
+  "delta_fp_eps": 1e-6,
+  "delta_fp_low": 0.05,
+  "skip_warp_2d": false,
+  "run_3d_regrid": false
+}

@@ -1,0 +1,36 @@
+PROGRESS CHECKPOINT (session work — 2026-04-27)
+==============================================
+
+Config (config.json)
+- tempo_nc: TEMPO L2 NetCDF in this project folder
+- use_eaton_default_reference: false
+- reference_raster and fp_raster: Eaton step-by-step plume f_p GeoTIFF
+  .../eaton/step-by-step/04 plume fraction/tempo_fp_plume_utm11_clipped.tif
+- synthetic_f_p_value: null (do not use constant 0.05; f_p is from disk)
+
+Rationale: constant f_p scaled all plume mass down (~20x); on-disk f_p matches
+Eaton step-by-step hot-pixel mass (e.g. VCD_check peak ~720 kg in outputs).
+
+Pipeline: run_with_smoke_env.bat -> check_env.py, run_pipeline.py
+Log: last_run.log
+
+Outputs: outputs/03_tempo, 05_*, 06_*, 07_plume_delta/{operational,vcdcheck,vcdadj},
+  08_mass/*, outputs/summary/ (CSV, notes, bar chart), outputs/final/
+
+Stats helper: scripts/print_mass_min_max_sum.py
+- Run: smoke\Scripts\python.exe scripts\print_mass_min_max_sum.py -o
+- Writes: outputs/summary/mass_kg_min_max_sum.csv
+           outputs/summary/delta_vcd_plume_min_max_sum.csv
+  (per-pixel min/max, including min/max over cells with mass > 0 only)
+
+Environment fixes applied earlier in repo:
+- env_gdal_for_project.bat: do not set global PROJ_LIB (pip rasterio vs QGIS proj.db);
+  PROJ_LIB passed only in gdal subprocesses (warp_tempo_2d_to_reference, check_env).
+- set_qgis_root.bat from .example (edit QGIS_ROOT if needed).
+
+VCD branches: operational, VCD_check (ATBD SCD/AMF), VCD_adj (eaton-vcd-adj).
+For a single “product” story use operational; for ATBD-consistent / slide comparison
+use VCD_check; VCD_adj is an AMF sensitivity path.
+
+To version this folder: git init, then commit config + scripts (avoid committing huge
+NetCDF/GeoTIFF unless your workflow requires it).

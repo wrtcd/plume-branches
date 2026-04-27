@@ -1,0 +1,10 @@
+# Local venv
+/smoke/
+# Optional: if you do not want to commit your QGIS path
+# /set_qgis_root.bat
+/last_run.log
+# Run outputs and granules (large); remove these lines to track in git
+/outputs/
+*.nc
+# Large local raster (exceeds GitHub 100 MB limit)
+/mask_reprojected_rasterized.tif
